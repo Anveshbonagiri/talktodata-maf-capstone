@@ -1,0 +1,40 @@
+{
+  "questions": [
+    "Booking Status",
+    "Vehicle Type",
+    "Cancel Reasons",
+    "Cancel Proportions"
+  ],
+  "scores": {
+    "Relevance": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ],
+    "Coherence": [
+      4.0,
+      5.0,
+      4.0,
+      4.0
+    ],
+    "Groundedness": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ],
+    "Similarity": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ],
+    "F1 Score": [
+      0.3595505617977528,
+      0.3789473684210526,
+      0.323943661971831,
+      0.2857142857142857
+    ]
+  }
+}

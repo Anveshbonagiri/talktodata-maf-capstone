@@ -25,17 +25,24 @@ load_dotenv()
 
 # ---------------------------------------------------------------------------
 # Model config — uses your Foundry project endpoint + Entra ID (az login)
+# Fetches a bearer token upfront to work around azure-ai-evaluation
+# credential validation bug on Python 3.13.
 # ---------------------------------------------------------------------------
-token_provider = get_bearer_token_provider(
+_foundry_endpoint = os.environ["FOUNDRY_PROJECT_ENDPOINT"]
+# Extract the base Azure OpenAI endpoint (strip /api/projects/... suffix)
+_base_endpoint = _foundry_endpoint.split("/api/")[0] if "/api/" in _foundry_endpoint else _foundry_endpoint
+
+_token_provider = get_bearer_token_provider(
     DefaultAzureCredential(),
     "https://cognitiveservices.azure.com/.default",
 )
 
 model_config = {
-    "azure_endpoint": os.environ["FOUNDRY_PROJECT_ENDPOINT"],
+    "type": "azure_openai",
+    "azure_endpoint": _base_endpoint,
     "azure_deployment": os.environ.get("FOUNDRY_MODEL", "gpt-4o"),
     "api_version": "2024-12-01-preview",
-    "azure_ad_token_provider": token_provider,
+    "api_key": _token_provider(),
 }
 
 # ---------------------------------------------------------------------------
