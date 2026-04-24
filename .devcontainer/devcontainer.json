@@ -1,0 +1,35 @@
+{
+    "name": "AIApprenticeProject",
+    "image": "mcr.microsoft.com/devcontainers/python:3.13",
+    "features": {
+        "ghcr.io/devcontainers/features/azure-cli:1": {},
+        "ghcr.io/devcontainers/features/github-cli:1": {}
+    },
+    "postCreateCommand": "pip install -r requirements.txt && python data/import_data.py",
+    "postStartCommand": "echo '✅ Environment ready. Run: az login --use-device-code, then python devui_app.py'",
+    "forwardPorts": [8090],
+    "portsAttributes": {
+        "8090": {
+            "label": "DevUI",
+            "onAutoForward": "openBrowser"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "ms-toolsai.jupyter",
+                "ms-azuretools.vscode-azureresourcegroups"
+            ],
+            "settings": {
+                "python.defaultInterpreterPath": "/usr/local/bin/python",
+                "python.terminal.activateEnvironment": true
+            }
+        }
+    },
+    "remoteEnv": {
+        "FOUNDRY_PROJECT_ENDPOINT": "${localEnv:FOUNDRY_PROJECT_ENDPOINT}",
+        "FOUNDRY_MODEL": "${localEnv:FOUNDRY_MODEL:gpt-4.1}"
+    }
+}

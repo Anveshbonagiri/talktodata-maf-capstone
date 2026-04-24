@@ -1,3 +1,13 @@
+"""
+Configuration loader.
+
+Reads settings from environment variables (or .env file via python-dotenv).
+Authentication is handled by DefaultAzureCredential (Entra ID) — no API keys needed.
+
+For GitHub Codespaces: set FOUNDRY_PROJECT_ENDPOINT and FOUNDRY_MODEL as
+Codespaces Secrets (repo Settings → Secrets and variables → Codespaces).
+"""
+
 import os
 from dotenv import load_dotenv
 

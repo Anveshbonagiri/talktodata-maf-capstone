@@ -4,7 +4,7 @@ agent-framework>=1.0.0
 # DevUI (MAF built-in web interface)
 agent-framework-devui
 
-# Azure Identity (Entra ID auth via AzureCliCredential)
+# Azure Identity (Entra ID auth via DefaultAzureCredential)
 azure-identity>=1.15.0
 
 # Data & Database

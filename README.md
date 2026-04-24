@@ -4,12 +4,14 @@ A conversational AI system using **Microsoft Agent Framework** that lets users a
 
 ## Quick Start
 
-### Prerequisites
+### Option A — Local Development
+
+#### Prerequisites
 - Python 3.10+
 - Azure CLI (`az login` for authentication)
-- Azure AI Foundry project with a deployed model (e.g., gpt-4o)
+- Azure AI Foundry project with a deployed model (e.g., gpt-4.1)
 
-### Setup
+#### Setup
 
 ```bash
 # 1. Install dependencies
@@ -18,9 +20,10 @@ pip install -r requirements.txt
 # 2. Authenticate with Azure
 az login
 
-# 3. Configure environment
+# 3. Configure environment (local secrets)
 cp .env.example .env
-# Edit .env with your FOUNDRY_PROJECT_ENDPOINT and FOUNDRY_MODEL
+# Edit .env — set FOUNDRY_PROJECT_ENDPOINT, FOUNDRY_MODEL
+# Leave SECRET_SOURCE=local
 
 # 4. Import data into SQLite
 python data/import_data.py
@@ -29,6 +32,33 @@ python data/import_data.py
 python devui_app.py
 # Opens browser at http://localhost:8090
 ```
+
+### Option B — GitHub Codespaces (Cloud)
+
+#### Prerequisites
+- A GitHub Codespace on this repo
+- Azure AI Foundry project with a deployed model
+
+#### Setup
+
+```bash
+# 1. The devcontainer auto-installs dependencies + imports data on creation
+
+# 2. Authenticate with Azure (device-code flow in Codespaces)
+az login --use-device-code
+
+# 3. Set your Foundry config (or add to Codespaces Secrets in repo settings)
+export FOUNDRY_PROJECT_ENDPOINT=https://<your-project>.services.ai.azure.com/api/projects/proj-default
+export FOUNDRY_MODEL=gpt-4.1
+
+# 4. Launch DevUI
+python devui_app.py
+# Port 8090 is auto-forwarded — click the URL in the Ports tab
+```
+
+> **Tip:** To avoid setting env vars each time, add `FOUNDRY_PROJECT_ENDPOINT` and
+> `FOUNDRY_MODEL` as **Codespaces Secrets** in your repo's
+> Settings → Secrets and variables → Codespaces.
 
 ### Running Tests
 
@@ -44,7 +74,9 @@ pytest tests/test_deepeval.py -v
 
 ```
 AIApprenticeProject/
-├── .env.example          # Environment variable template (FOUNDRY_PROJECT_ENDPOINT, FOUNDRY_MODEL)
+├── .devcontainer/
+│   └── devcontainer.json # GitHub Codespaces / Dev Container configuration
+├── .env.example          # Environment variable template (local + Key Vault modes)
 ├── requirements.txt      # Python dependencies
 ├── devui_app.py          # DevUI launcher (in-memory mode)
 ├── ncr_data.csv          # Source CSV dataset (150,000 rows)
@@ -55,14 +87,15 @@ AIApprenticeProject/
 ├── src/
 │   ├── __init__.py       # Lazy agent loader for DevUI directory discovery
 │   ├── agent.py          # Agent definition + system prompt
-│   ├── config.py         # Configuration (DB_PATH, OUTPUT_DIR, Foundry settings)
+│   ├── config.py         # Configuration (local .env or Azure Key Vault secrets)
 │   ├── tools.py          # Agent tools (get_schema, execute_sql, create_bar_chart, create_pie_chart)
 │   └── tracing/
 │       └── setup.py      # Tracing setup (console, OTLP, Azure Monitor)
 ├── tests/
-│   ├── test_agent.py     # Unit tests for SQL and visualization tools
-│   └── test_deepeval.py  # Azure AI Evaluation tests (5 evaluators, 4 test questions)
-└── outputs/              # Generated chart PNGs
+│   ├── test_agent.py         # Unit tests for SQL and visualization tools
+│   ├── test_deepeval.py      # Azure AI Evaluation tests (5 evaluators, 4 test questions)
+│   └── run_evaluation_plot.py # Evaluation score visualization script
+└── outputs/              # Generated chart PNGs + evaluation results
 ```
 
 ## Agent Tools
