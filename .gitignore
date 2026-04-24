@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Project artifacts
+db/*.db
+outputs/*.png
+.deepeval/
+.pytest_cache/
+
+# Temp files
+_check_data.py
+temp_data.xls
+*.xlsx
+*.docx
+*.mp4
